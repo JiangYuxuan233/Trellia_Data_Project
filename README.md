@@ -1,1 +1,1 @@
-# Trellia_Data_Project
+# Trellia_Data_Project: Traveling App
