@@ -21,9 +21,9 @@ The intended workflow is as follows:
 5. **Match updates to travel plans.** Destination information is compared with user travel plans. An update is relevant when it concerns the same destination and its affected dates overlap with the user's travel dates.
 6. **Notify affected users.** When relevant information changes, the app notifies the users whose travel plans are affected.
 
-The scheduler will continue to check destinations at a defined frequency while they are linked to active trips. If a destination has no active trips, the app will stop requesting AI updates for it. By deduplicating checks and sharing the results, the proposed design aims to reduce repeated AI calls and token consumption. The actual search frequency, information accuracy, source coverage, and token costs still need to be evaluated during the PoC.
+The scheduler will continue to check destinations at a defined frequency while they are linked to active trips. If a destination has no active trips, the app will stop requesting AI updates for it. By deduplicating checks and sharing the results, the proposed design aims to reduce repeated AI calls and token consumption. The actual search frequency, information accuracy, source coverage, and token costs still need to be evaluated later.
 
-User travel plans are associated with individual users, while destination information is intended to be shared across users. This is a logical separation and does not require a separate physical database for each user.
+User travel plans are associated with individual users, while destination information is intended to be shared across users.
 
 ### Design questions to evaluate
 
