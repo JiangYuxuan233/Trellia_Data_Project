@@ -20,3 +20,7 @@ This project aims to develop a travel notification app that helps users stay inf
 5. When an update matches a user’s destination and travel dates, the app sends a notification to that user.
 
 This approach is intended to reduce token usage by sharing destination information across users and avoiding a separate AI search for every user. The actual search frequency, information accuracy, source coverage, and token costs still need to be evaluated during the PoC.
+
+## 3. Current Status of Version 1 (V1)
+
+Development is still ongoing and not yet complete; only the basic structure has been finished, and many components remain unimplemented.
