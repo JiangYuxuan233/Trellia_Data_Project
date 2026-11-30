@@ -7,8 +7,11 @@ import java.util.*;
 public class MatchingService {
     private final TravelPlanRepository plans=new TravelPlanRepository();
     public boolean matches(TravelPlan p,DestinationUpdate u) {
-        LocalDate d=p.getTravelDate();
-        return p.getDestinationId()==u.getDestinationId() && !d.isBefore(LocalDate.now()) && u.getStartDate()!=null && u.getEndDate()!=null && !d.isBefore(u.getStartDate()) && !d.isAfter(u.getEndDate());
+        LocalDate today = LocalDate.now();
+        LocalDate remainingStart = p.getStartDate().isBefore(today) ? today : p.getStartDate();
+        return p.getDestinationId()==u.getDestinationId() && !p.getEndDate().isBefore(today)
+                && u.getStartDate()!=null && u.getEndDate()!=null
+                && !remainingStart.isAfter(u.getEndDate()) && !p.getEndDate().isBefore(u.getStartDate());
     }
     public List<TravelPlan> findMatches(DestinationUpdate u) {
         List<TravelPlan> out=new ArrayList<>();

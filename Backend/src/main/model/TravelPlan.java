@@ -8,7 +8,8 @@ public class TravelPlan {
     private final long planId;
     private final long userId;
     private long destinationId;
-    private LocalDate travelDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
 
     public TravelPlan(
             long planId,
@@ -16,10 +17,18 @@ public class TravelPlan {
             long destinationId,
             LocalDate travelDate) {
 
+        this(planId, userId, destinationId, travelDate, travelDate);
+    }
+
+    public TravelPlan(long planId, long userId, long destinationId, LocalDate startDate, LocalDate endDate) {
+        if (startDate == null || endDate == null || endDate.isBefore(startDate)) {
+            throw new IllegalArgumentException("Invalid travel date range");
+        }
         this.planId = planId;
         this.userId = userId;
         this.destinationId = destinationId;
-        this.travelDate = travelDate;
+        this.startDate = startDate;
+        this.endDate = endDate;
     }
 
     public long getPlanId() {
@@ -35,15 +44,20 @@ public class TravelPlan {
     }
 
     public LocalDate getTravelDate() {
-        return travelDate;
+        return startDate;
     }
+
+    public LocalDate getStartDate() { return startDate; }
+
+    public LocalDate getEndDate() { return endDate; }
 
     public void setDestinationId(long destinationId) {
         this.destinationId = destinationId;
     }
 
     public void setTravelDate(LocalDate travelDate) {
-        this.travelDate = travelDate;
+        if (travelDate == null) throw new IllegalArgumentException("Invalid travel date");
+        this.startDate = travelDate;
+        this.endDate = travelDate;
     }
 }
-

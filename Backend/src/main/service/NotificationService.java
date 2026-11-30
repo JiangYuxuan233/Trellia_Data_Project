@@ -12,7 +12,7 @@ public class NotificationService {
     }
     public void notifyPlan(TravelPlan p,DestinationUpdate u) {
         if(matching.matches(p,u) && notifications.recordIfNew(p,u)) {
-            System.out.printf("User %d | Visit %s | %s: %s | %s%n",p.getUserId(),p.getTravelDate(),u.getType(),u.getTitle(),u.getSourceUrl());
+            System.out.printf("User %d | Visit %s to %s | %s: %s | %s%n",p.getUserId(),p.getStartDate(),p.getEndDate(),u.getType(),u.getTitle(),u.getSourceUrl());
         }
     }
 }
