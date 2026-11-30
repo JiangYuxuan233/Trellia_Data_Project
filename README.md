@@ -16,12 +16,23 @@ The intended workflow is as follows:
 
 1. **Collect and store travel plans.** Users enter their destinations and travel dates through the frontend. Their individual travel plans are saved in the user database.
 2. **Schedule destination checks.** A backend scheduler selects destinations associated with active trips, removes duplicates, and schedules checks. If multiple users are visiting the same destination, the scheduler can arrange a shared check instead of making a separate AI request for each user.
-3. **Search and analyze information.** The AI model follows predefined request templates to search and analyze destination information from external sources, such as websites and, where available, social media platforms through the Meta API.
+3. **Search and analyze information.** The AI model follows predefined request templates to search and analyze destination information. The current connection test uses web search and page fetching; future work may include the Meta API for social media sources, subject to access and data availability.
 4. **Create or update destination records.** The backend checks whether the destination already exists in the destination database. It creates a new record if necessary; otherwise, it updates the existing record. The shared data includes destination information, affected dates, and original sources.
 5. **Match updates to travel plans.** Destination information is compared with user travel plans. An update is relevant when it concerns the same destination and its affected dates overlap with the user's travel dates.
 6. **Notify affected users.** When relevant information changes, the app notifies the users whose travel plans are affected.
 
 The scheduler will continue to check destinations at a defined frequency while they are linked to active trips. If a destination has no active trips, the app will stop requesting AI updates for it. By deduplicating checks and sharing the results, the proposed design aims to reduce repeated AI calls and token consumption. The actual search frequency, information accuracy, source coverage, and token costs still need to be evaluated during the PoC.
+
+User travel plans are associated with individual users, while destination information is intended to be shared across users. This is a logical separation and does not require a separate physical database for each user.
+
+### Design questions to evaluate
+
+- **When to call the model:** Initially, scheduled checks could invoke the model for active destinations. A later optimization could detect source changes with ordinary code before invoking AI, but the change-detection method and its reliability need to be evaluated.
+- **Source reliability:** Results should identify their source, retrieval time, update type, and affected dates when available. Official sources should be preferred and links checked. Missing or unreliable information should be marked as unknown, rather than interpreted as confirmation that no event exists.
+- **Changes and duplicates:** The app needs rules for recognizing the same announcement across sources, handling changes to titles or links, and deciding when a change warrants another notification. It must also account for expired or withdrawn announcements.
+- **Date boundaries:** Some announcements have no clear end date, such as a closure until further notice. How these should match a trip remains to be designed.
+- **PoC evaluation:** Assess whether sources support each claim, whether relevant updates are found, how reliably results can be parsed, and the token usage and time required per check.
+- **Operational decisions:** Check frequency, notification delivery, and what happens when users change or cancel their plans still need to be defined.
 
 ## 3. Current Status of Version 1 (V1)
 
@@ -52,7 +63,7 @@ Trellia_Data_Project/
 - Users and travel plans can be created in memory. A plan has a start and end date, and destinations with the same name and location are reused.
 - Destination updates can be stored and compared with previous results. Matching checks the destination and overlapping dates, and the notification prototype prints matching updates to the console while suppressing repeats.
 - The scheduler can identify distinct destinations associated with current or future trips. It does not yet run automatically.
-- The AI service can send requests and read responses. Its primary purpose at this stage is to verify that the API connection works. The command-line connection test accepts a destination and date range; its results are not yet connected to the destination storage or notification workflow.
+- The AI service can send requests and read responses. Its primary purpose at this stage is to verify that the API connection works. The request declares web search and page-fetching tools, and the command-line connection test accepts a destination and date range. Source coverage and result accuracy still need evaluation; results are not yet connected to the destination storage or notification workflow.
 
 The repositories currently use in-memory collections, including `HashMap`, because the initial prototype is still simple. Data is lost when the program stops. A future version will consider an SQL database for more capable, persistent storage and for supporting integration with the AI workflow. AI integration does not itself require SQL.
 
