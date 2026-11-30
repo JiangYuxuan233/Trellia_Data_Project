@@ -23,7 +23,7 @@ The intended workflow is as follows:
 
 The scheduler will continue to check destinations at a defined frequency while they are linked to active trips. If a destination has no active trips, the app will stop requesting AI updates for it. By deduplicating checks and sharing the results, the proposed design aims to reduce repeated AI calls and token consumption. The actual search frequency, information accuracy, source coverage, and token costs still need to be evaluated later.
 
-User travel plans are associated with individual users, while destination information is intended to be shared across users.
+User travel plans are associated with individual users, while destination information is intended to be shared across users.Persistent storage has not yet been implemented. In the future, user records are expected to be stored locally on each user's device, while destination information is expected to be stored in a shared database accessible to multiple users.
 
 ### Design questions to evaluate
 
