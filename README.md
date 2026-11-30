@@ -36,7 +36,7 @@ User travel plans are associated with individual users, while destination inform
 
 ## 3. Current Status of Version 1 (V1)
 
-V1 is an early proof of concept. The frontend, storage, scheduling, and AI search are not yet connected into a complete application.
+So far, the project has established the basic backend architecture and implemented a basic connection to the AI model. The application is still incomplete. Its features will be developed and refined in future updates, with progress documented in this README.
 
 ### Project structure
 
