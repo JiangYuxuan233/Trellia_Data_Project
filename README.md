@@ -25,14 +25,14 @@ The scheduler will continue to check destinations at a defined frequency while t
 
 User travel plans are associated with individual users, while destination information is intended to be shared across users.Persistent storage has not yet been implemented. In the future, user records are expected to be stored locally on each user's device, while destination information is expected to be stored in a shared database accessible to multiple users.
 
-### Design questions to evaluate
+### Design questions need to solve in the future
 
-- **When to call the model:** Initially, scheduled checks could invoke the model for active destinations. A later optimization could detect source changes with ordinary code before invoking AI, but the change-detection method and its reliability need to be evaluated.
-- **Source reliability:** Results should identify their source, retrieval time, update type, and affected dates when available. Official sources should be preferred and links checked. Missing or unreliable information should be marked as unknown, rather than interpreted as confirmation that no event exists.
-- **Changes and duplicates:** The app needs rules for recognizing the same announcement across sources, handling changes to titles or links, and deciding when a change warrants another notification. It must also account for expired or withdrawn announcements.
-- **Date boundaries:** Some announcements have no clear end date, such as a closure until further notice. How these should match a trip remains to be designed.
-- **PoC evaluation:** Assess whether sources support each claim, whether relevant updates are found, how reliably results can be parsed, and the token usage and time required per check.
-- **Operational decisions:** Check frequency, notification delivery, and what happens when users change or cancel their plans still need to be defined.
+- **When to call the model:** Initially, the model can be triggered via a scheduled check mechanism for active destinations. As an optimization, the system should first use standard code to verify whether a destination exists in the database and whether any changes have occurred at the source. The AI ​​should only be invoked when a destination is first created or when an update is detected at the source.
+- **Source reliability:** Outputs should, whenever possible, specify the data source, retrieval time, update type, and relevant dates. Preference should be given to official sources, and all links must be verified. If information is missing or unreliable, it should be labeled as "unknown" rather than interpreted as "no relevant events."
+- **Changes and duplicates:** The application must implement rules to identify identical announcements originating from different channels, handle changes to titles or links, and determine which types of modifications warrant a new notification. Furthermore, a process must be established to manage expired or retracted announcements.
+- **Date boundaries:** Some announcements lack a clear end date (e.g., "closed until further notice"); the logic for reconciling such cases with user itineraries requires further design.
+- **PoC evaluation:** The evaluation should assess how well data sources support the required information, the feasibility of obtaining updates, the reliability of result parsing, and the token consumption and processing time for each check.
+- **Operational decisions:** Specifics regarding check frequency, notification delivery mechanisms, and the logic for handling user-initiated itinerary changes or cancellations will need to be defined at a later stage.
 
 ## 3. Current Status of Version 1 (V1)
 
