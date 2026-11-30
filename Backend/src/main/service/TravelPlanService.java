@@ -1,0 +1,21 @@
+package service;
+
+import model.*;
+import repository.*;
+import java.time.*;
+import java.util.*;
+public class TravelPlanService {
+    private final repository.UserRepository users=new repository.UserRepository();
+    private final DestinationRepository destinations=new DestinationRepository();
+    private final repository.TravelPlanRepository plans=new repository.TravelPlanRepository();
+    public User createUser(String name) { return users.create(required(name)); }
+    public TravelPlan createPlan(long userId,String name,String location,LocalDate date) {
+        if(users.findById(userId).isEmpty()) throw new IllegalArgumentException("Unknown user");
+        if(date==null || date.isBefore(LocalDate.now())) throw new IllegalArgumentException("Invalid travel date");
+        Destination d=destinations.findOrCreate(required(name),required(location));
+        return plans.create(userId,d.getDestinationId(),date);
+    }
+    public List<TravelPlan> getPlans(long userId) { return plans.findByUserId(userId); }
+    public boolean cancelPlan(long userId,long planId) { return plans.delete(planId,userId); }
+    private String required(String s) { if(s==null || s.isBlank()) throw new IllegalArgumentException("Missing text"); return s.trim(); }
+}
