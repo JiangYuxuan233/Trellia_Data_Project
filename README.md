@@ -47,15 +47,14 @@ Trellia_Data_Project/
 │   ├── pom.xml                # Maven configuration and dependencies
 │   ├── src/main/
 │   │   ├── config/            # AI endpoint and request configuration
-│   │   ├── model/             # Users, travel plans, destinations, and updates
-│   │   ├── repository/        # In-memory storage and lookup operations
-│   │   ├── scheduler/         # Selection of destinations associated with active trips
-│   │   ├── service/           # Travel plans, updates, matching, notifications, and AI
-│   │   ├── TravelApplication.java  # Sample data demonstration
-│   │   └── TravelController.java   # Placeholder for future application endpoints
+│   │   ├── model/             # Define data structures：Users, travel plans, destinations, and updates
+│   │   ├── repository/        # Interacting with database：Responsible for reading, adding, modifying, and deleting data
+│   │   ├── scheduler/         # Control AI calls：manages when AI requests are made to check for destination updates
+│   │   ├── service/           # The core operational logic of the app：Travel plans, updates, matching, notifications, and AI
+│   │   ├── TravelApplication.java  # Application entry point
+│   │   └── TravelController.java   # Frontend and Backend Communication
 │   ├── src/resources/         # Configuration and AI prompt files
-│   └── test/                  # Connection and workflow checks
-└── TravelAPP_WorkFlow.png     # Proposed information update workflow
+│   └── test/                  # Functional test documentation, including various hypothetical parameters
 ```
 
 ### Implemented so far
